@@ -9,6 +9,7 @@ import { errorHandler } from '@/middlewares/error.js';
 import { authRateLimiter } from '@/middlewares/rateLimiter.js';
 import { xssSanitizeMiddleware } from '@/middlewares/sanitize.js';
 import routes from '@/routes/v1/index.js'
+import { paymentLock } from '@/middlewares/paymentLock.js';
 
 const app = new Hono();
 
@@ -49,6 +50,8 @@ app.use(
 );
 
 app.use('/v1/*', compress({encoding: 'gzip'}));
+
+app.use('/v1/*', paymentLock());
 
 app.route('/v1', routes)
 

@@ -4,6 +4,8 @@ import AdminService from './admin.service.js';
 import SellerService from './seller.service.js';
 import CustomerService from './customer.service.js';
 import UploadService from './upload.service.js';
+import SystemLockService from './systemLock.service.js';
+export { DEFAULT_LOCK_MESSAGE } from './systemLock.service.js';
 
 export {
   TokenServices,
@@ -11,5 +13,6 @@ export {
   AdminService,
   SellerService,
   CustomerService,
-  UploadService
+  UploadService,
+  SystemLockService,
 }

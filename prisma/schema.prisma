@@ -60,6 +60,21 @@ enum NotifType {
   error
 }
 
+/// Satu baris tunggal (singleton) untuk mengunci akses seluruh aplikasi.
+/// Dikontrol lewat endpoint rahasia (lihat SystemLockService), BUKAN lewat UI admin,
+/// supaya klien yang belum melunasi pembayaran tidak bisa melihat atau mematikannya sendiri.
+model SystemLock {
+  id        String    @id @default("singleton")
+  locked    Boolean   @default(false)
+  message   String?   @db.Text
+  lockedAt  DateTime?
+  updatedAt DateTime  @updatedAt
+
+  @@map("system_lock")
+}
+
+
+
 
 model User {
   id        String     @id @default(uuid())

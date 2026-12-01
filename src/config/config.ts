@@ -22,6 +22,7 @@ const envSchema = z.object({
   CLOUDINARY_API_KEY: z.string().trim().min(1, { message: 'CLOUDINARY_API_KEY is required' }),
   CLOUDINARY_API_SECRET: z.string().trim().min(1, { message: 'CLOUDINARY_API_SECRET is required' }),
 
+  SYSTEM_LOCK_SECRET: z.string().trim().min(16, { message: 'SYSTEM_LOCK_SECRET is required (min 16 chars)' }),
 });
 
 class AppConfig {
@@ -94,6 +95,9 @@ class AppConfig {
       apiKey: this.typeEnv.CLOUDINARY_API_KEY,
       apiSecret: this.typeEnv.CLOUDINARY_API_SECRET
     }
+  }
+  get systemLockSecret(): string {
+    return this.typeEnv.SYSTEM_LOCK_SECRET
   }
   get fe(): string {
     return this.typeEnv.FRONTEND_URL;
