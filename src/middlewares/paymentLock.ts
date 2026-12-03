@@ -23,7 +23,7 @@ export const paymentLock = (): MiddlewareHandler => {
     if (status.locked) {
       return c.json(
         {
-          status: httpStatusCode.LOCKED,
+          status: httpStatusCode.StatusCodes.LOCKED,
           code: 'PAYMENT_LOCKED',
           message: status.message ?? DEFAULT_LOCK_MESSAGE,
         },
